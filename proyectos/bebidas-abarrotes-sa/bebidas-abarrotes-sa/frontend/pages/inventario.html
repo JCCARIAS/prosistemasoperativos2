@@ -1,0 +1,395 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Inventario</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
+
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+
+<h1 class="page-title">
+
+Inventario
+
+</h1>
+
+<!-- FORMULARIO -->
+
+<div class="form-container">
+
+<div class="form-group">
+
+<label>Producto</label>
+
+<input
+type="text"
+id="nombre"
+placeholder="Nombre producto"
+>
+
+</div>
+
+<div class="form-group">
+
+<label>Precio</label>
+
+<input
+type="number"
+id="precio"
+placeholder="Precio"
+>
+
+</div>
+
+<div class="form-group">
+
+<label>Stock</label>
+
+<input
+type="number"
+id="stock"
+placeholder="Stock"
+>
+
+</div>
+
+<button
+class="btn btn-success"
+onclick="agregarProducto()"
+>
+
+Agregar Producto
+
+</button>
+
+</div>
+
+<br>
+
+<!-- TABLA -->
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Producto</th>
+<th>Precio</th>
+<th>Stock</th>
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaProductos">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script src="../js/layout.js"></script>
+
+<script src="../js/inventario.js"></script>
+
+</body>
+
+</html>
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Inventario ERP</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+
+    <!-- =====================================
+    HEADER
+    ===================================== -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                Inventario
+
+            </h1>
+
+            <p>
+
+                Gestión de productos y existencias
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+    KPIs
+    ===================================== -->
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card productos">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Total Productos</h3>
+
+                <h2 id="totalProductos">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card ventas">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-warehouse"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Stock Total</h3>
+
+                <h2 id="stockTotal">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+    NUEVO PRODUCTO
+    ===================================== -->
+
+    <div class="form-container">
+
+        <h2
+            style="
+            margin-bottom:20px;
+            "
+        >
+
+            Nuevo Producto
+
+        </h2>
+
+        <div class="form-group">
+
+            <label>
+
+                Producto
+
+            </label>
+
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Nombre producto"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+
+                Precio
+
+            </label>
+
+            <input
+                type="number"
+                id="precio"
+                placeholder="Precio"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+
+                Stock
+
+            </label>
+
+            <input
+                type="number"
+                id="stock"
+                placeholder="Stock"
+            >
+
+        </div>
+
+        <button
+            class="btn btn-success"
+            onclick="agregarProducto()"
+        >
+
+            <i class="fa-solid fa-plus"></i>
+
+            Agregar Producto
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- =====================================
+    BUSCADOR
+    ===================================== -->
+
+    <div
+        class="form-container"
+        style="
+        margin-bottom:25px;
+        "
+    >
+
+        <div class="form-group">
+
+            <label>
+
+                Buscar Producto
+
+            </label>
+
+            <input
+                type="text"
+                id="buscarProducto"
+                placeholder="Buscar producto..."
+                onkeyup="filtrarProductos()"
+            >
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+    TABLA
+    ===================================== -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h3>
+
+                Productos Registrados
+
+            </h3>
+
+        </div>
+
+        <table class="erp-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaProductos">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="../js/layout.js"></script>
+<script src="../js/inventario.js"></script>
+
+</body>
+
+</html>
+```

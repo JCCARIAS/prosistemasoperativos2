@@ -1,0 +1,214 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Reportes ERP</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                Reportes Ejecutivos
+
+            </h1>
+
+            <p>
+
+                Indicadores generales del negocio
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- KPI -->
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card ventas">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Ventas Totales</h3>
+
+                <h2 id="ventasReporte">
+
+                    Q 0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card clientes">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Clientes</h3>
+
+                <h2 id="clientesReporte">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card productos">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Productos</h3>
+
+                <h2 id="productosReporte">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BUSCADOR -->
+
+    <div
+        class="form-container"
+        style="margin-bottom:25px;"
+    >
+
+        <div class="form-group">
+
+            <label>
+
+                Buscar Reporte
+
+            </label>
+
+            <input
+                type="text"
+                id="buscarReporte"
+                placeholder="Buscar..."
+                onkeyup="filtrarReportes()"
+            >
+
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h3>
+
+                Resumen Ejecutivo
+
+            </h3>
+
+        </div>
+
+        <table class="erp-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Indicador</th>
+                    <th>Valor</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaReportes">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <!-- ACCIONES -->
+
+    <button
+        class="btn btn-primary"
+        onclick="exportarReporte()"
+    >
+
+        <i class="fa-solid fa-file-export"></i>
+
+        Exportar Reporte
+
+    </button>
+
+</div>
+
+<script src="../js/layout.js"></script>
+<script src="../js/reportes.js"></script>
+
+</body>
+
+</html>
+

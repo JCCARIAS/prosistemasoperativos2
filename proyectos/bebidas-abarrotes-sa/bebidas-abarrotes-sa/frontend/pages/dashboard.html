@@ -1,0 +1,268 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Dashboard ERP</title>
+
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
+<link rel="stylesheet" href="../css/styles.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                Dashboard Ejecutivo
+
+            </h1>
+
+            <p>
+
+                Sistema Empresarial Bebidas & Abarrotes S.A.
+
+            </p>
+
+        </div>
+
+        <div class="welcome-box">
+
+            <i class="fa-solid fa-user-tie"></i>
+
+            <span id="usuarioActual">
+
+                Administrador
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- KPI CARDS -->
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card ventas">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-sack-dollar"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Ventas Totales</h3>
+
+                <h2 id="totalVentas">
+
+                    Q 0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card productos">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Productos</h3>
+
+                <h2 id="totalProductos">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card clientes">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Clientes</h3>
+
+                <h2 id="totalClientes">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card usuarios">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Usuarios</h3>
+
+                <h2 id="totalUsuarios">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GRAFICAS -->
+
+    <div class="dashboard-grid">
+
+        <div class="chart-card">
+
+            <h3>
+
+                Ventas Mensuales
+
+            </h3>
+
+            <canvas id="ventasChart"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>
+
+                Distribución de Productos
+
+            </h3>
+
+            <canvas id="productosChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h3>
+
+                Últimas Ventas Registradas
+
+            </h3>
+
+        </div>
+
+        <table class="erp-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>1</td>
+                    <td>Coca Cola</td>
+                    <td>5</td>
+                    <td>Q 52.50</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>2</td>
+                    <td>Pepsi</td>
+                    <td>3</td>
+                    <td>Q 28.50</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>3</td>
+                    <td>Tortrix</td>
+                    <td>10</td>
+                    <td>Q 40.00</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="../js/layout.js"></script>
+<script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>
+

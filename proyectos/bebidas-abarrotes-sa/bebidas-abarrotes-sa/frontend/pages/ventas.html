@@ -1,0 +1,259 @@
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Ventas ERP</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                Gestión de Ventas
+
+            </h1>
+
+            <p>
+
+                Control y registro de ventas del sistema
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- KPI -->
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card ventas">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-sack-dollar"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Total Ventas</h3>
+
+                <h2 id="totalVentas">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card productos">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Monto Facturado</h3>
+
+                <h2 id="montoVentas">
+
+                    Q 0.00
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NUEVA VENTA -->
+
+    <div class="form-container">
+
+        <h2
+            style="
+            margin-bottom:20px;
+            "
+        >
+
+            Registrar Venta
+
+        </h2>
+
+        <div class="form-group">
+
+            <label>
+
+                Producto
+
+            </label>
+
+            <input
+                type="text"
+                id="producto"
+                placeholder="Nombre del producto"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+
+                Cantidad
+
+            </label>
+
+            <input
+                type="number"
+                id="cantidad"
+                placeholder="Cantidad"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+
+                Total
+
+            </label>
+
+            <input
+                type="number"
+                id="total"
+                placeholder="Monto total"
+            >
+
+        </div>
+
+        <button
+            class="btn btn-success"
+            onclick="agregarVenta()"
+        >
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Registrar Venta
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- BUSCADOR -->
+
+    <div
+        class="form-container"
+        style="
+        margin-bottom:25px;
+        "
+    >
+
+        <div class="form-group">
+
+            <label>
+
+                Buscar Venta
+
+            </label>
+
+            <input
+                type="text"
+                id="buscarVenta"
+                placeholder="Buscar por producto..."
+                onkeyup="filtrarVentas()"
+            >
+
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h3>
+
+                Historial de Ventas
+
+            </h3>
+
+        </div>
+
+        <table class="erp-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaVentas">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="../js/layout.js"></script>
+<script src="../js/ventas.js"></script>
+
+</body>
+
+</html>
+

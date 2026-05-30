@@ -1,0 +1,248 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Finanzas ERP</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                Finanzas
+
+            </h1>
+
+            <p>
+
+                Control financiero y movimientos económicos
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- KPIs -->
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card ventas">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Ingresos</h3>
+
+                <h2>
+
+                    Q 45,000
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card usuarios">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-arrow-trend-down"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Egresos</h3>
+
+                <h2>
+
+                    Q 18,000
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="kpi-card productos">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-sack-dollar"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Ganancia</h3>
+
+                <h2>
+
+                    Q 27,000
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BUSCADOR -->
+
+    <div
+        class="form-container"
+        style="margin-bottom:25px;"
+    >
+
+        <div class="form-group">
+
+            <label>
+
+                Buscar Movimiento
+
+            </label>
+
+            <input
+                type="text"
+                id="buscarFinanza"
+                placeholder="Buscar movimiento..."
+                onkeyup="filtrarFinanzas()"
+            >
+
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h3>
+
+                Movimientos Financieros
+
+            </h3>
+
+        </div>
+
+        <table class="erp-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Descripción</th>
+                    <th>Monto</th>
+                    <th>Tipo</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaFinanzas">
+
+                <tr>
+
+                    <td>1</td>
+                    <td>Venta Coca Cola</td>
+                    <td>Q 500</td>
+                    <td>Ingreso</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>2</td>
+                    <td>Pago proveedor</td>
+                    <td>Q 200</td>
+                    <td>Egreso</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="../js/layout.js"></script>
+
+<script>
+
+function filtrarFinanzas() {
+
+    const filtro =
+        document.getElementById(
+            "buscarFinanza"
+        ).value.toLowerCase();
+
+    const filas =
+        document.querySelectorAll(
+            "#tablaFinanzas tr"
+        );
+
+    filas.forEach(fila => {
+
+        const texto =
+            fila.innerText.toLowerCase();
+
+        fila.style.display =
+            texto.includes(filtro)
+            ? ""
+            : "none";
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>
+
