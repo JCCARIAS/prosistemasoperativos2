@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas ERP</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+<div id="sidebar-container"></div>
+
+<main class="main-content">
+    <section class="dashboard-header">
+        <div>
+            <h1>Finanzas</h1>
+            <p>Resumen financiero basado en ventas registradas</p>
+        </div>
+    </section>
+
+    <section class="kpi-grid">
+        <div class="kpi-card productos">
+            <div class="icon">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <div>
+                <h3>Ingresos</h3>
+                <h2 id="totalIngresos">Q 0.00</h2>
+            </div>
+        </div>
+
+        <div class="kpi-card ventas">
+            <div class="icon">
+                <i class="fa-solid fa-arrow-trend-down"></i>
+            </div>
+            <div>
+                <h3>Egresos</h3>
+                <h2 id="totalEgresos">Q 0.00</h2>
+            </div>
+        </div>
+
+        <div class="kpi-card clientes">
+            <div class="icon">
+                <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+            <div>
+                <h3>Ganancia</h3>
+                <h2 id="gananciaTotal">Q 0.00</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-container">
+        <h2>Registrar Egreso Operativo</h2>
+
+        <div class="form-group">
+            <label for="descripcionEgreso">Descripción</label>
+            <input type="text" id="descripcionEgreso" placeholder="Ejemplo: Pago proveedor">
+        </div>
+
+        <div class="form-group">
+            <label for="montoEgreso">Monto</label>
+            <input type="number" id="montoEgreso" placeholder="Monto del egreso" min="0.01" step="0.01">
+        </div>
+
+        <button class="btn btn-success" onclick="agregarEgreso()">
+            <i class="fa-solid fa-plus"></i>
+            Agregar Egreso
+        </button>
+    </section>
+
+    <section class="form-container">
+        <div class="form-group">
+            <label for="buscarMovimiento">Buscar Movimiento</label>
+            <input type="text" id="buscarMovimiento" placeholder="Buscar movimiento..." onkeyup="filtrarMovimientos()">
+        </div>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <h3>Movimientos Financieros</h3>
+        </div>
+
+        <table class="erp-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Descripción</th>
+                <th>Monto</th>
+                <th>Tipo</th>
+            </tr>
+            </thead>
+            <tbody id="tablaMovimientos"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="../js/layout.js"></script>
+<script src="../js/finanzas.js"></script>
+</body>
+</html>

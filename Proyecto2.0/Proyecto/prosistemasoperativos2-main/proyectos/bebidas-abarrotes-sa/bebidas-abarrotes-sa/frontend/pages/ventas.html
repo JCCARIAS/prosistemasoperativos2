@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas ERP</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+<div id="sidebar-container"></div>
+
+<main class="main-content">
+    <section class="dashboard-header">
+        <div>
+            <h1>Gestión de Ventas</h1>
+            <p>Control y registro de ventas del sistema</p>
+        </div>
+    </section>
+
+    <section class="kpi-grid">
+        <div class="kpi-card ventas">
+            <div class="icon">
+                <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+            <div>
+                <h3>Total Ventas</h3>
+                <h2 id="totalVentas">0</h2>
+            </div>
+        </div>
+
+        <div class="kpi-card productos">
+            <div class="icon">
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+            </div>
+            <div>
+                <h3>Monto Facturado</h3>
+                <h2 id="montoVentas">Q 0.00</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-container">
+        <h2>Registrar Venta</h2>
+
+        <div class="form-group">
+            <label for="producto">Producto</label>
+            <select id="producto" onchange="calcularTotalVenta()">
+                <option value="">Seleccione un producto</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" placeholder="Cantidad" min="1" step="1" oninput="calcularTotalVenta()">
+        </div>
+
+        <div class="form-group">
+            <label for="total">Total</label>
+            <input type="number" id="total" placeholder="Monto total" readonly>
+        </div>
+
+        <button class="btn btn-success" onclick="agregarVenta()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Registrar Venta
+        </button>
+    </section>
+
+    <section class="form-container">
+        <div class="form-group">
+            <label for="buscarVenta">Buscar Venta</label>
+            <input type="text" id="buscarVenta" placeholder="Buscar por producto..." onkeyup="filtrarVentas()">
+        </div>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <h3>Historial de Ventas</h3>
+        </div>
+
+        <table class="erp-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Total</th>
+            </tr>
+            </thead>
+            <tbody id="tablaVentas"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="../js/layout.js"></script>
+<script src="../js/ventas.js"></script>
+</body>
+</html>

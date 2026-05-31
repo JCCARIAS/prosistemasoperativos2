@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes ERP</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+<div id="sidebar-container"></div>
+
+<main class="main-content">
+    <section class="dashboard-header">
+        <div>
+            <h1>Clientes</h1>
+            <p>Registro y administración de clientes</p>
+        </div>
+    </section>
+
+    <section class="kpi-grid">
+        <div class="kpi-card clientes">
+            <div class="icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+                <h3>Total Clientes</h3>
+                <h2 id="totalClientes">0</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-container">
+        <h2>Nuevo Cliente</h2>
+
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Nombre del cliente">
+        </div>
+
+        <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="text" id="telefono" placeholder="Teléfono" maxlength="8" inputmode="numeric">
+        </div>
+
+        <div class="form-group">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" placeholder="Dirección">
+        </div>
+
+        <button class="btn btn-success" onclick="agregarCliente()">
+            <i class="fa-solid fa-plus"></i>
+            Agregar Cliente
+        </button>
+    </section>
+
+    <section class="form-container">
+        <div class="form-group">
+            <label for="buscarCliente">Buscar Cliente</label>
+            <input type="text" id="buscarCliente" placeholder="Buscar cliente..." onkeyup="filtrarClientes()">
+        </div>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <h3>Clientes Registrados</h3>
+        </div>
+
+        <table class="erp-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="tablaClientes"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="../js/layout.js"></script>
+<script src="../js/clientes.js"></script>
+</body>
+</html>

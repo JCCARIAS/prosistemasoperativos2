@@ -1,0 +1,526 @@
+
+/* =========================================
+ERP CORPORATIVO 2026
+========================================= */
+
+:root {
+
+    --primary: #2563eb;
+    --secondary: #0f172a;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+
+    --bg: #f1f5f9;
+    --card: #ffffff;
+
+    --text: #0f172a;
+    --text-light: #64748b;
+
+    --border: #e2e8f0;
+
+    --shadow:
+        0 10px 30px rgba(0,0,0,0.08);
+
+}
+
+/* =========================================
+RESET
+========================================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--text);
+
+}
+
+/* =========================================
+MAIN
+========================================= */
+
+.main-content {
+
+    margin-left: 270px;
+
+    margin-top: 90px;
+
+    padding: 35px;
+
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.dashboard-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 35px;
+
+}
+
+.dashboard-header h1 {
+
+    font-size: 36px;
+
+    color: var(--secondary);
+
+    font-weight: 700;
+
+}
+
+.dashboard-header p {
+
+    color: var(--text-light);
+
+    margin-top: 8px;
+
+}
+
+.welcome-box {
+
+    background: white;
+
+    padding: 15px 25px;
+
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-weight: 600;
+
+}
+
+.welcome-box i {
+
+    color: var(--primary);
+
+    font-size: 22px;
+
+}
+
+/* =========================================
+TITLES
+========================================= */
+
+.page-title {
+
+    font-size: 34px;
+
+    margin-bottom: 30px;
+
+    color: var(--secondary);
+
+    font-weight: 700;
+
+}
+
+/* =========================================
+KPI CARDS
+========================================= */
+
+.kpi-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(250px,1fr));
+
+    gap: 25px;
+
+    margin-bottom: 35px;
+
+}
+
+.kpi-card {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    box-shadow: var(--shadow);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    transition: .3s;
+
+}
+
+.kpi-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.kpi-card .icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 26px;
+
+    color: white;
+
+}
+
+.kpi-card h3 {
+
+    color: var(--text-light);
+
+    font-size: 15px;
+
+    margin-bottom: 5px;
+
+}
+
+.kpi-card h2 {
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+}
+
+.ventas .icon {
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+}
+
+.productos .icon {
+
+    background: linear-gradient(
+        135deg,
+        #16a34a,
+        #15803d
+    );
+
+}
+
+.clientes .icon {
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6d28d9
+    );
+
+}
+
+.usuarios .icon {
+
+    background: linear-gradient(
+        135deg,
+        #f59e0b,
+        #d97706
+    );
+
+}
+
+/* =========================================
+CARDS GENERALES
+========================================= */
+
+.card,
+.chart-card,
+.table-card,
+.form-container {
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.card {
+
+    padding: 25px;
+
+}
+
+.card h3 {
+
+    color: var(--text-light);
+
+    margin-bottom: 10px;
+
+}
+
+.card p {
+
+    font-size: 32px;
+
+    font-weight: 700;
+
+    color: var(--primary);
+
+}
+
+/* =========================================
+DASHBOARD GRID
+========================================= */
+
+.dashboard-grid {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+
+}
+
+.chart-card {
+
+    padding: 25px;
+
+}
+
+.chart-card h3 {
+
+    margin-bottom: 20px;
+
+}
+
+/* =========================================
+TABLES ERP
+========================================= */
+
+.table-card {
+
+    padding: 25px;
+
+}
+
+.table-header {
+
+    margin-bottom: 20px;
+
+}
+
+.erp-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+.erp-table thead {
+
+    background: var(--secondary);
+
+    color: white;
+
+}
+
+.erp-table th {
+
+    padding: 16px;
+
+    text-align: left;
+
+}
+
+.erp-table td {
+
+    padding: 16px;
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+.erp-table tbody tr:hover {
+
+    background:
+        #f8fafc;
+
+}
+
+/* =========================================
+FORMULARIOS
+========================================= */
+
+.form-container {
+
+    padding: 30px;
+
+}
+
+.form-group {
+
+    margin-bottom: 20px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+
+}
+
+.form-group input,
+.form-group select {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    outline: none;
+
+}
+
+.form-group input:focus,
+.form-group select:focus {
+
+    border-color: var(--primary);
+
+}
+
+/* =========================================
+BOTONES
+========================================= */
+
+.btn {
+
+    border: none;
+
+    padding: 12px 22px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition: .3s;
+
+}
+
+.btn:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.btn-primary {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+.btn-success {
+
+    background: var(--success);
+
+    color: white;
+
+}
+
+.btn-danger {
+
+    background: var(--danger);
+
+    color: white;
+
+}
+
+/* =========================================
+RESPONSIVE
+========================================= */
+
+@media(max-width:1200px){
+
+    .dashboard-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .main-content{
+
+        margin-left:0;
+
+        padding:20px;
+
+    }
+
+    .dashboard-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+}

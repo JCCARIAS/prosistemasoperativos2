@@ -1,0 +1,116 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_empresa
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: empresa
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin123
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    networks:
+      - empresa_network
+
+  backend1:
+    build: ./backend-api-1
+    container_name: backend_api_1
+    restart: always
+
+    depends_on:
+      - mysql
+
+    environment:
+      DB_HOST: mysql
+      DB_USER: admin
+      DB_PASSWORD: admin123
+      DB_NAME: empresa
+
+    ports:
+      - "5001:5000"
+
+    networks:
+      - empresa_network
+
+  backend2:
+    build: ./backend-api-2
+    container_name: backend_api_2
+    restart: always
+
+    depends_on:
+      - mysql
+
+    environment:
+      DB_HOST: mysql
+      DB_USER: admin
+      DB_PASSWORD: admin123
+      DB_NAME: empresa
+
+    ports:
+      - "5002:5000"
+
+    networks:
+      - empresa_network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+
+    container_name: frontend_empresa
+    restart: always
+
+    depends_on:
+      - backend1
+      - backend2
+
+    ports:
+      - "80:80"
+
+    networks:
+      - empresa_network
+
+  netdata:
+    image: netdata/netdata:latest
+    container_name: netdata_monitor
+    hostname: bebidas-abarrotes-monitor
+
+    ports:
+      - "19999:19999"
+
+    cap_add:
+      - SYS_PTRACE
+
+    security_opt:
+      - apparmor:unconfined
+
+    pid: host
+
+    restart: unless-stopped
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /etc/os-release:/host/etc/os-release:ro
+      - netdataconfig:/etc/netdata
+      - netdatalib:/var/lib/netdata
+      - netdatacache:/var/cache/netdata
+
+    networks:
+      - empresa_network
+
+volumes:
+  mysql_data:
+  netdataconfig:
+  netdatalib:
+  netdatacache:
+
+networks:
+  empresa_network:

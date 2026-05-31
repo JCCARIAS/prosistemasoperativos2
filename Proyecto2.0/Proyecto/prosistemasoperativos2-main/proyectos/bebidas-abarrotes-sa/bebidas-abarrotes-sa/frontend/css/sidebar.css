@@ -1,0 +1,259 @@
+/* =========================================
+ERP SIDEBAR 2026
+========================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    width: 280px;
+
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0f172a,
+            #1e293b
+        );
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    box-shadow:
+        5px 0 30px rgba(0,0,0,0.15);
+
+    z-index: 1000;
+
+}
+
+/* =========================================
+LOGO
+========================================= */
+
+.sidebar-header {
+
+    padding: 30px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.08);
+
+}
+
+.sidebar-header h1 {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: white;
+
+    margin-bottom: 8px;
+
+}
+
+.sidebar-header span {
+
+    color: #3b82f6;
+
+}
+
+.sidebar-header p {
+
+    color: #94a3b8;
+
+    font-size: 14px;
+
+}
+
+/* =========================================
+MENU
+========================================= */
+
+.sidebar-menu {
+
+    list-style: none;
+
+    padding: 20px 15px;
+
+    margin: 0;
+
+    flex: 1;
+
+}
+
+.sidebar-menu li {
+
+    margin-bottom: 8px;
+
+}
+
+.sidebar-menu a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 15px 18px;
+
+    color: #cbd5e1;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    transition: .3s;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+}
+
+.sidebar-menu a:hover {
+
+    background:
+        rgba(59,130,246,.15);
+
+    color: white;
+
+    transform:
+        translateX(5px);
+
+}
+
+.sidebar-menu a.active {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    color: white;
+
+    box-shadow:
+        0 10px 20px rgba(37,99,235,.3);
+
+}
+
+.sidebar-menu i {
+
+    width: 20px;
+
+    text-align: center;
+
+    font-size: 16px;
+
+}
+
+/* =========================================
+FOOTER
+========================================= */
+
+.sidebar-footer {
+
+    padding: 25px;
+
+    border-top:
+        1px solid rgba(255,255,255,0.08);
+
+}
+
+.user-card {
+
+    background:
+        rgba(255,255,255,.05);
+
+    border-radius: 15px;
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+}
+
+.user-card h4 {
+
+    font-size: 15px;
+
+    margin-bottom: 4px;
+
+}
+
+.user-card p {
+
+    font-size: 13px;
+
+    color: #94a3b8;
+
+}
+
+.logout-btn {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.logout-btn:hover {
+
+    transform: translateY(-2px);
+
+}
+
+/* =========================================
+RESPONSIVE
+========================================= */
+
+@media(max-width:768px){
+
+    .sidebar{
+
+        transform:
+            translateX(-100%);
+
+        transition:.3s;
+
+    }
+
+    .sidebar.active{
+
+        transform:
+            translateX(0);
+
+    }
+
+}

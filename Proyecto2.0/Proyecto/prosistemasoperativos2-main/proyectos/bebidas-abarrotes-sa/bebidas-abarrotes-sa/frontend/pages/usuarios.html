@@ -1,0 +1,273 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Gestión de Usuarios</title>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<div id="navbar-container"></div>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+
+    <!-- =====================================
+    HEADER
+    ===================================== -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                Gestión de Usuarios
+
+            </h1>
+
+            <p>
+
+                Administración de accesos y roles del sistema
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+    KPI
+    ===================================== -->
+
+    <div class="kpi-grid">
+
+        <div class="kpi-card usuarios">
+
+            <div class="icon">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Total Usuarios</h3>
+
+                <h2 id="totalUsuarios">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+    FORMULARIO
+    ===================================== -->
+
+    <div class="form-container">
+
+        <h2
+            style="
+            margin-bottom:20px;
+            "
+        >
+
+            Nuevo Usuario
+
+        </h2>
+
+        <div class="form-group">
+
+            <label>
+
+                Usuario
+
+            </label>
+
+            <input
+                type="text"
+                id="usuario"
+                placeholder="Ingrese usuario"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+
+                Contraseña
+
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Ingrese contraseña"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+
+                Rol
+
+            </label>
+
+            <select id="rol">
+
+                <option value="">
+
+                    Seleccione rol
+
+                </option>
+
+                <option value="admin">
+
+                    Administrador
+
+                </option>
+
+                <option value="ventas">
+
+                    Ventas
+
+                </option>
+
+                <option value="inventario">
+
+                    Inventario
+
+                </option>
+
+                <option value="finanzas">
+
+                    Finanzas
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <button
+            class="btn btn-success"
+            onclick="agregarUsuario()"
+        >
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Agregar Usuario
+
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- =====================================
+    BUSCADOR
+    ===================================== -->
+
+    <div
+        class="form-container"
+        style="
+        margin-bottom:25px;
+        "
+    >
+
+        <div class="form-group">
+
+            <label>
+
+                Buscar Usuario
+
+            </label>
+
+            <input
+                type="text"
+                id="buscarUsuario"
+                placeholder="Buscar por nombre..."
+                onkeyup="filtrarUsuarios()"
+            >
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+    TABLA
+    ===================================== -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h3>
+
+                Usuarios Registrados
+
+            </h3>
+
+        </div>
+
+        <table class="erp-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaUsuarios">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="../js/layout.js"></script>
+<script src="../js/usuarios.js"></script>
+
+</body>
+
+</html>

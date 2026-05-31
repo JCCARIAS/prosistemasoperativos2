@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario ERP</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div id="navbar-container"></div>
+<div id="sidebar-container"></div>
+
+<main class="main-content">
+    <section class="dashboard-header">
+        <div>
+            <h1>Inventario</h1>
+            <p>Gestión de productos y existencias</p>
+        </div>
+    </section>
+
+    <section class="kpi-grid">
+        <div class="kpi-card productos">
+            <div class="icon">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <div>
+                <h3>Total Productos</h3>
+                <h2 id="totalProductos">0</h2>
+            </div>
+        </div>
+
+        <div class="kpi-card ventas">
+            <div class="icon">
+                <i class="fa-solid fa-warehouse"></i>
+            </div>
+            <div>
+                <h3>Stock Total</h3>
+                <h2 id="stockTotal">0</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-container">
+        <h2>Nuevo Producto</h2>
+
+        <div class="form-group">
+            <label for="nombre">Producto</label>
+            <input type="text" id="nombre" placeholder="Nombre producto">
+        </div>
+
+        <div class="form-group">
+            <label for="precio">Precio</label>
+            <input type="number" id="precio" placeholder="Precio" min="0.01" step="0.01">
+        </div>
+
+        <div class="form-group">
+            <label for="stock">Stock</label>
+            <input type="number" id="stock" placeholder="Stock" min="0" step="1">
+        </div>
+
+        <button class="btn btn-success" onclick="agregarProducto()">
+            <i class="fa-solid fa-plus"></i>
+            Agregar Producto
+        </button>
+    </section>
+
+    <section class="form-container">
+        <div class="form-group">
+            <label for="buscarProducto">Buscar Producto</label>
+            <input type="text" id="buscarProducto" placeholder="Buscar producto..." onkeyup="filtrarProductos()">
+        </div>
+    </section>
+
+    <section class="table-card">
+        <div class="table-header">
+            <h3>Productos Registrados</h3>
+        </div>
+
+        <table class="erp-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="tablaProductos"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="../js/layout.js"></script>
+<script src="../js/inventario.js"></script>
+</body>
+</html>
